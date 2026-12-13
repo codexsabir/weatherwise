@@ -15,4 +15,4 @@ COPY --from=frontend /app/frontend/dist ./frontend/dist
 RUN python backend/manage.py collectstatic --noinput && useradd --create-home appuser
 USER appuser
 EXPOSE 10000
-CMD ["sh", "-c", "gunicorn --chdir backend config.wsgi:application --bind 0.0.0.0:${PORT:-10000} --workers 1 --threads 4 --timeout 180 --access-logfile -"]
+CMD ["sh", "-c", "exec gunicorn --chdir backend config.wsgi:application --bind 0.0.0.0:${PORT:-10000} --workers 1 --threads 4 --timeout 180 --access-logfile -"]
