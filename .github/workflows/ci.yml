@@ -24,7 +24,7 @@ jobs:
       - name: Build and smoke test the production container
         run: |
           docker build -t weatherwise-check .
-          docker run --detach --name weatherwise-check -p 8000:10000 -e RENDER=true -e SECRET_KEY=ci-test-only-not-for-production weatherwise-check
+          docker run --detach --name weatherwise-check -p 8000:10000 -e RAILWAY_ENVIRONMENT_ID=ci-smoke -e RAILWAY_PUBLIC_DOMAIN=weatherwise-ci.up.railway.app -e SECRET_KEY=ci-test-only-not-for-production weatherwise-check
           trap 'docker logs weatherwise-check; docker rm --force weatherwise-check' EXIT
-          curl --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 --fail http://127.0.0.1:8000/api/health | python -c 'import sys,json; assert json.load(sys.stdin)["status"] == "ok"'
-          curl --fail http://127.0.0.1:8000/ > /dev/null
+          curl --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 --fail -H 'Host: healthcheck.railway.app' http://127.0.0.1:8000/api/health | python -c 'import sys,json; assert json.load(sys.stdin)["status"] == "ok"'
+          curl --fail -H 'Host: weatherwise-ci.up.railway.app' http://127.0.0.1:8000/ > /dev/null

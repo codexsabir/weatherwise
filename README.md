@@ -20,7 +20,18 @@ Open <http://127.0.0.1:8000>. Choose locations, a future departure, load in poun
 
 For frontend development, run Django on port 8000 and `npm --prefix frontend run dev` in a second terminal. Vite proxies `/api` to Django. Run `collectstatic` again after production frontend changes; restart the production server after collecting.
 
-## Deploy on free Render
+## Deploy on Railway
+
+Railway detects the included Dockerfile and hosts Django and React as one service. No database, volume, or separate frontend service is needed.
+
+1. Use a Railway workspace on its Free plan or eligible no-card trial. Check the workspace's actual credit allowance and network access; the app needs outbound HTTPS to OSRM and Open-Meteo.
+2. Create one service from this GitHub repository. Set `SECRET_KEY` to a newly generated random value and keep `DEBUG=false`.
+3. Set the health-check path to `/api/health`, enable serverless/app sleeping, and generate a `*.up.railway.app` domain. The application reads Railway's assigned `PORT` and `RAILWAY_PUBLIC_DOMAIN`; it also accepts Railway's `healthcheck.railway.app` hostname.
+4. Deploy and verify a real trip. The GitHub Actions container smoke test checks both Railway health-check and public-domain host handling.
+
+Free allowances are usage-limited, and idle services can sleep. Confirm the current plan in Railway's dashboard; this repository does not activate a paid plan. The trial may have outbound-network restrictions if Railway has not verified the account. See [Railway's Free plan documentation](https://docs.railway.com/pricing/free-plan).
+
+## Alternative: free Render
 
 The included `Dockerfile` builds React, collects assets, and runs Django through Gunicorn as an unprivileged user. React and the API share one origin, so there is no separate frontend deployment or CORS configuration.
 

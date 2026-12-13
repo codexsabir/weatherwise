@@ -3,16 +3,21 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 DEBUG = os.getenv("DEBUG", "false").lower() == "true"
+IS_HOSTED = bool(os.getenv("RENDER") or os.getenv("RAILWAY_ENVIRONMENT_ID"))
 SECRET_KEY = os.getenv(
     "SECRET_KEY", "local-development-only-weatherwise-not-for-production"
 )
-if os.getenv("RENDER") and SECRET_KEY.startswith("local-development"):
+if IS_HOSTED and SECRET_KEY.startswith("local-development"):
     raise RuntimeError("Set SECRET_KEY in production.")
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"] + [
     h.strip() for h in os.getenv("ALLOWED_HOSTS", "").split(",") if h.strip()
 ]
 if os.getenv("RENDER_EXTERNAL_HOSTNAME"):
     ALLOWED_HOSTS.append(os.environ["RENDER_EXTERNAL_HOSTNAME"])
+if os.getenv("RAILWAY_PUBLIC_DOMAIN"):
+    ALLOWED_HOSTS.append(os.environ["RAILWAY_PUBLIC_DOMAIN"])
+if os.getenv("RAILWAY_ENVIRONMENT_ID"):
+    ALLOWED_HOSTS.append("healthcheck.railway.app")
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 INSTALLED_APPS = ["django.contrib.staticfiles", "routing"]
@@ -52,7 +57,7 @@ CACHES = {
 DATA_UPLOAD_MAX_MEMORY_SIZE = 16_384
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_CONTENT_TYPE_NOSNIFF = True
-SECURE_HSTS_SECONDS = 31_536_000 if os.getenv("RENDER") else 0
+SECURE_HSTS_SECONDS = 31_536_000 if IS_HOSTED else 0
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 X_FRAME_OPTIONS = "DENY"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
