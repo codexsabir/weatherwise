@@ -1182,7 +1182,7 @@ h1 {
   padding: 10px 8px;
   width: 100%;
   text-align: left;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: #516783;
   border-radius: 6px;
@@ -1195,6 +1195,7 @@ h1 {
   color: #5f6f86;
 }
 .place-results .results-heading {
+  margin: 0;
   padding: 7px 8px;
   font-size: 0.75rem;
   color: #5f6f86;
@@ -1204,7 +1205,7 @@ h1 {
 }
 .place-empty {
   padding: 8px;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: #5f6f86;
   line-height: 1.6;
 }
