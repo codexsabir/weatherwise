@@ -83,6 +83,6 @@ No accounts, trip history, persistent user data, or database are needed. Product
 - Routing and roads: [OSRM](https://project-osrm.org/) / [OpenStreetMap](https://www.openstreetmap.org/copyright).
 - Forecasts: [Open-Meteo](https://open-meteo.com/) ([API documentation](https://open-meteo.com/en/docs)); public noncommercial evaluation usage is subject to its terms and limits.
 - Place search: [Open-Meteo Geocoding](https://open-meteo.com/en/docs/geocoding-api) / [GeoNames](https://www.geonames.org/).
-- Map tiles: [CARTO](https://carto.com/attributions) / OpenStreetMap, with attribution retained on the map.
+- Map tiles and style: [OpenFreeMap](https://openfreemap.org/) / [OpenMapTiles](https://openmaptiles.org/) / OpenStreetMap, with provider attribution retained on the map.
 
 Confirm provider licenses and paid-service requirements before commercial operation. This application implements the assessment’s specified risk model; it is decision support, not a certified truck safety or navigation system.

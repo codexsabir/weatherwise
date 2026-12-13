@@ -76,29 +76,7 @@ export default function Map({
         minZoom: 2,
         maxZoom: 14,
         attributionControl: { compact: true },
-        style: {
-          version: 8,
-          sources: {
-            basemap: {
-              type: "raster",
-              tiles: [
-                "https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-                "https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-              ],
-              tileSize: 256,
-              attribution:
-                '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>',
-            },
-          },
-          layers: [
-            {
-              id: "basemap",
-              type: "raster",
-              source: "basemap",
-              paint: { "raster-saturation": -0.5, "raster-opacity": 0.92 },
-            },
-          ],
-        },
+        style: "https://tiles.openfreemap.org/styles/positron",
       });
       map.current = m;
       m.addControl(
