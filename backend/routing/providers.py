@@ -5,7 +5,6 @@ import json
 import logging
 import os
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
 from math import cos, hypot, radians
 
 import requests

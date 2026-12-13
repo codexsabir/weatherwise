@@ -7,6 +7,8 @@
 - TypeScript strict mode and the production Vite build pass.
 - Django system checks and static collection pass.
 - Dependency installation reports no npm vulnerabilities in the locked frontend dependency tree.
+- `pip-audit` reports no known vulnerabilities in the pinned production Python requirements.
+- GitHub Actions has independently passed the complete quality-check workflow on the pushed repository.
 
 ## Live checks
 

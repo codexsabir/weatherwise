@@ -65,7 +65,7 @@ export const LEVELS: Level[] = [
   "Unknown",
 ];
 export const COLORS: Record<Level, string> = {
-  Low: "#238366",
+  Low: "#1d7055",
   Moderate: "#876008",
   High: "#a34f0d",
   Severe: "#c24143",

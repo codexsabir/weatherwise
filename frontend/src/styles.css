@@ -941,6 +941,10 @@ h1 {
   gap: 12px;
 }
 .route-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   padding: 16px;
   text-align: left;
   background: #fff;
@@ -2329,9 +2333,20 @@ h1 {
     font-size: 0.65rem;
   }
   .map-route-summary .risk-badge {
-    font-size: 0.55rem;
+    font-size: 0.75rem;
   }
   .map-route-summary strong {
     gap: 7px;
+  }
+}
+@media (max-width: 400px) {
+  .app-header {
+    gap: 8px;
+  }
+  .brand {
+    font-size: 1.15rem;
+  }
+  .app-header nav button {
+    padding: 8px;
   }
 }

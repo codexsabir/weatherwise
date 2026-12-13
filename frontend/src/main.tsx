@@ -4,7 +4,6 @@ import {
   ArrowDownUp,
   Check,
   CheckCheck,
-  ChevronDown,
   ChevronRight,
   CloudRain,
   CloudSun,
@@ -505,7 +504,7 @@ function App() {
                   <button
                     type="button"
                     className="swap-button icon-button"
-                    disabled={busy}
+                    disabled={busy || !origin || !destination}
                     aria-label="Swap origin and destination"
                     onClick={() => {
                       setOrigin(destination);

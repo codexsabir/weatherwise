@@ -27,7 +27,8 @@ The included `Dockerfile` builds React, collects assets, and runs Django through
 1. Push this repository to GitHub.
 2. In Render, create a **Blueprint** from this repository. `render.yaml` selects one **free** Docker web service, with no database or paid add-ons.
 3. Render generates `SECRET_KEY`, supplies the allowed hostname, and health-checks `/api/health`.
-4. Wait for the build and open the assigned `onrender.com` URL. Plan a trip to verify the full live path.
+4. If Render asks for card verification, complete it yourself before deployment. During setup it reported a temporary $1 authorization even for the $0 plan. No card information is stored in this repository.
+5. Wait for the build and open the assigned `onrender.com` URL. Plan a trip to verify the full live path.
 
 Alternatively, create a Web Service from the GitHub repository, select Docker and Free, set a random `SECRET_KEY`, and use `/api/health` as the health check. Never use the local development secret on a public server. Free services can sleep when idle; allow time for a cold start before recording the walkthrough. Public provider limits also apply.
 

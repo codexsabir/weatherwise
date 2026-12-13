@@ -1,4 +1,3 @@
-from copy import deepcopy
 import pytest
 from routing.risk import classify, summarize, recommend
 

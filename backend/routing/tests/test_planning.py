@@ -1,4 +1,3 @@
-import math
 from datetime import datetime, timezone, timedelta
 import pytest
 from routing.geometry import sample_route, corridor_grid, METERS_PER_MILE
