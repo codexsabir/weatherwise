@@ -319,6 +319,10 @@ h1 {
   outline: none;
 }
 .search-place {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   width: 30px;
   height: 32px;
   color: #5f6f86;
@@ -1171,7 +1175,7 @@ h1 {
   overflow: auto;
   padding: 4px;
 }
-.place-results > button {
+.place-results [role="option"] {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1183,7 +1187,8 @@ h1 {
   color: #516783;
   border-radius: 6px;
 }
-.place-results > button:hover {
+.place-results [role="option"]:hover,
+.place-results [aria-selected="true"] {
   background: #f0f5fc;
 }
 .place-results svg {
@@ -1197,9 +1202,11 @@ h1 {
   justify-content: space-between;
   align-items: center;
 }
-.place-results .results-heading button {
-  font-size: 0.75rem;
+.place-empty {
+  padding: 8px;
+  font-size: 0.8rem;
   color: #5f6f86;
+  line-height: 1.6;
 }
 .changed-note {
   display: flex;

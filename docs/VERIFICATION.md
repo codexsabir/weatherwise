@@ -3,7 +3,7 @@
 ## Automated checks
 
 - 68 backend tests cover wind, rain, snow, load boundaries, missing/nonfinite weather, worst-endpoint interval exposure, distance weighting, exclusion of No Travel/unknown routes, ranking precedence and unrounded tie breaks, segment timing, endpoint inclusion at every supported spacing, provider units, 49 forecast frames, city/coordinate/date/load validation, errors, HTTP methods, cross-origin rejection, and security headers.
-- Five frontend tests cover layer selection at hour 0 and 48, clamping, valid zero precipitation, omission of unknown forecasts, out-of-range forecast hours, and hour-boundary duration formatting.
+- Fifteen frontend tests cover automatic location suggestions, typing debounce, mouse and keyboard selection, Escape/reopening, focus and disabled-state cancellation, out-of-order responses, empty/error recovery, preset changes, and whitespace edits, alongside the existing forecast visualization and duration tests.
 - TypeScript strict mode and the production Vite build pass.
 - Django system checks and static collection pass.
 - Dependency installation reports no npm vulnerabilities in the locked frontend dependency tree.

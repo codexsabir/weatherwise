@@ -29,7 +29,7 @@ React trip form
 
 `GET /api/health` returns `{status:"ok",service:"weatherwise",version:"1.0.0"}`.
 
-`GET /api/places?q=Chicago` returns `{places:[{id,name,label,coordinate:[longitude,latitude],timezone}]}`. Search is explicit; results are selected before planning.
+`GET /api/places?q=Chicago` returns `{places:[{id,name,label,coordinate:[longitude,latitude],timezone}]}`. Suggestions load automatically after at least two characters and a 300 ms typing pause. Superseded or dismissed lookups are canceled, and late responses cannot replace the current results. Users select a location with a click or the arrow keys and Enter before planning; Escape or leaving the field closes suggestions. Reopening the same result list reuses the last lookup.
 
 `POST /api/plan` accepts:
 

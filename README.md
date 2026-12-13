@@ -66,7 +66,7 @@ GitHub Actions runs backend tests, frontend tests, the TypeScript/production bui
 
 | Requirement | Implementation |
 | --- | --- |
-| Origin and destination | Explicit city/town search and selection; swap and preset journeys |
+| Origin and destination | Automatic city/town suggestions while typing, mouse and keyboard selection, swap and preset journeys |
 | Departure date/time | Device-local input, UTC API contract, timezone displayed; next five days |
 | Load weight | Validated pounds; wind/load rules evaluated on the server |
 | Three road routes | OSRM alternatives, then real corridor-waypoint routes if necessary; geometry duplicates removed |
