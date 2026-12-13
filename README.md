@@ -20,7 +20,13 @@ Open <http://127.0.0.1:8000>. Choose locations, a future departure, load in poun
 
 For frontend development, run Django on port 8000 and `npm --prefix frontend run dev` in a second terminal. Vite proxies `/api` to Django. Run `collectstatic` again after production frontend changes; restart the production server after collecting.
 
-## Deploy on Railway
+## Deploy on Vercel Hobby
+
+Vercel's Django runtime can host the backend and serve the built React assets from its CDN. Import this repository into a personal **Hobby** project, keep the repository root as the root directory, and add a new random `SECRET_KEY` environment variable before deploying. The included `vercel.json` selects Django and builds the frontend; Vercel then collects Django's static files automatically. Do not set a frontend-only output-directory override.
+
+The root `manage.py` is a small host-discovery wrapper around the existing backend entrypoint. Public and preview hostnames are read from Vercel's system variables. The Django function has a 150-second duration limit, and its template bundle explicitly includes the built React HTML. Caches and rate limits remain per runtime instance, not distributed. Hobby is intended for personal, noncommercial use and has finite usage limits; confirm the selected plan in the dashboard. See [Vercel's Django guide](https://vercel.com/docs/frameworks/full-stack/django) and [Hobby plan](https://vercel.com/docs/plans/hobby).
+
+## Alternative: Railway
 
 Railway detects the included Dockerfile and hosts Django and React as one service. No database, volume, or separate frontend service is needed.
 

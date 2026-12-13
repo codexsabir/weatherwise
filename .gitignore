@@ -11,3 +11,6 @@ staticfiles/
 .DS_Store
 test-results/
 *.tsbuildinfo
+.vercel/
+.env.*.local
+.ruff_cache/

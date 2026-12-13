@@ -3,7 +3,11 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 DEBUG = os.getenv("DEBUG", "false").lower() == "true"
-IS_HOSTED = bool(os.getenv("RENDER") or os.getenv("RAILWAY_ENVIRONMENT_ID"))
+IS_HOSTED = bool(
+    os.getenv("RENDER")
+    or os.getenv("RAILWAY_ENVIRONMENT_ID")
+    or os.getenv("VERCEL_ENV")
+)
 SECRET_KEY = os.getenv(
     "SECRET_KEY", "local-development-only-weatherwise-not-for-production"
 )
@@ -18,6 +22,13 @@ if os.getenv("RAILWAY_PUBLIC_DOMAIN"):
     ALLOWED_HOSTS.append(os.environ["RAILWAY_PUBLIC_DOMAIN"])
 if os.getenv("RAILWAY_ENVIRONMENT_ID"):
     ALLOWED_HOSTS.append("healthcheck.railway.app")
+for domain_variable in (
+    "VERCEL_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_PROJECT_PRODUCTION_URL",
+):
+    if os.getenv(domain_variable):
+        ALLOWED_HOSTS.append(os.environ[domain_variable])
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 INSTALLED_APPS = ["django.contrib.staticfiles", "routing"]
@@ -45,7 +56,13 @@ STATICFILES_DIRS = (
     else []
 )
 STORAGES = {
-    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"}
+    "staticfiles": {
+        "BACKEND": (
+            "django.contrib.staticfiles.storage.StaticFilesStorage"
+            if os.getenv("VERCEL_ENV")
+            else "whitenoise.storage.CompressedStaticFilesStorage"
+        )
+    }
 }
 CACHES = {
     "default": {
