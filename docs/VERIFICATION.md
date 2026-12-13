@@ -1,0 +1,15 @@
+# Verification
+
+## Automated checks
+
+- 68 backend tests cover wind, rain, snow, load boundaries, missing/nonfinite weather, worst-endpoint interval exposure, distance weighting, exclusion of No Travel/unknown routes, ranking precedence and unrounded tie breaks, segment timing, endpoint inclusion at every supported spacing, provider units, 49 forecast frames, city/coordinate/date/load validation, errors, HTTP methods, cross-origin rejection, and security headers.
+- Five frontend tests cover layer selection at hour 0 and 48, clamping, valid zero precipitation, omission of unknown forecasts, out-of-range forecast hours, and hour-boundary duration formatting.
+- TypeScript strict mode and the production Vite build pass.
+- Django system checks and static collection pass.
+- Dependency installation reports no npm vulnerabilities in the locked frontend dependency tree.
+
+## Live checks
+
+The Chicago–Detroit trip was tested against OSRM and Open-Meteo. The provider returned two direct alternatives, with the third obtained through a genuine road-routed corridor waypoint. A live request generated three road geometries, 40 checkpoints at 25-mile spacing, a recommendation, and the complete 48-hour corridor forecast. The initial provider-orchestration smoke test took approximately three seconds on the development connection; latency varies with providers and host cold starts.
+
+Browser verification includes planning a trip, alternate-route selection, the +48-hour slider endpoint, map rendering, checkpoint details, search, input changes, the methodology dialog, and responsive composition. Verification results describe checks performed, not a guarantee about future public-provider availability or a formal accessibility certification.

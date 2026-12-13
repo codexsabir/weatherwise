@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: weatherwise-sabir
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "false"
