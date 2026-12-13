@@ -1,5 +1,7 @@
 # Weatherwise
 
+[Live application](https://weatherwise-jet.vercel.app/) · [GitHub repository](https://github.com/codexsabir/weatherwise)
+
 A React + Django application for comparing truck journeys using weather at estimated checkpoint arrival times, load-aware risk, and travel time. Created by Sabir Ud Din for the Spotter Full Stack Developer assessment.
 
 ## Run locally

@@ -52,7 +52,8 @@ Use a current future departure; the example is illustrative. Responses include r
 - Plans are limited to 900 checkpoints, at most 60 heatmap points, drive times below 72 hours, and departures within five days. These keep provider requests and free-tier memory bounded while leaving room for a complete trip forecast.
 - Connect/read timeouts are 5/35 seconds, Gunicorn timeout is 180 seconds, and the browser has a 150-second request timeout and a cancel control. Public providers are intentionally not hammered with automatic retries.
 - Plan JSON uses gzip. Static files are compressed and served by WhiteNoise. MapLibre is lazy-loaded in a separate bundle. Slider playback reuses in-memory hourly data and requires no provider calls.
-- One Gunicorn worker with four threads fits the free service. The rate limit and cache are per process. A production deployment with multiple workers should use Redis-backed caching/rate limiting and providers with explicit availability guarantees.
+- Container deployments use one Gunicorn worker with four threads. The rate limit and cache are per process. A production deployment with multiple workers should use Redis-backed caching/rate limiting and providers with explicit availability guarantees.
+- The live Vercel Hobby deployment uses the Django WSGI runtime with a 150-second function duration limit. React assets are built before static collection and served from the CDN; Django renders the React entry HTML and handles the API on the same origin. Serverless instances have independent in-memory caches and rate limits, and may cold-start. The app requires no persistent filesystem or database.
 - The API is computation-only, unauthenticated, and same-origin. There are no authenticated writes or stored session secrets. POST is used for the larger trip payload, not persistent mutation. Origin checks reject unrelated sites; loopback origins are allowed for local Vite development.
 
 ## Accessibility and design

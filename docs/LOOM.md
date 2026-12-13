@@ -1,6 +1,6 @@
 # Candidate walkthrough guide (5–10 minutes)
 
-Record this yourself, using your own explanation of the decisions. Open the hosted app in advance so the free Render service is awake. Keep the GitHub repository and these notes open in another tab.
+Record this yourself, using your own explanation of the decisions. Open [the hosted application](https://weatherwise-jet.vercel.app/) in advance and generate a trip so any serverless cold start completes before recording. Keep the GitHub repository and these notes open in another tab.
 
 1. **0:00–0:45 — The problem.** Explain that Weatherwise compares routes using weather at the time the truck reaches each checkpoint, together with load weight. Mention React, TypeScript, Django, and MapLibre.
 2. **0:45–2:00 — Plan a real trip.** Use Chicago to Detroit, a future departure, 28,000 lb, and 25-mile spacing. Generate routes. Show all returned routes, select alternatives, and explain the recommendation badge.
