@@ -50,11 +50,7 @@ USE_TZ = True
 TIME_ZONE = "UTC"
 STATIC_URL = "/assets/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
-STATICFILES_DIRS = (
-    [BASE_DIR / "frontend" / "dist" / "assets"]
-    if (BASE_DIR / "frontend" / "dist" / "assets").exists()
-    else []
-)
+STATICFILES_DIRS = [BASE_DIR / "frontend" / "dist" / "assets"]
 STORAGES = {
     "staticfiles": {
         "BACKEND": (
